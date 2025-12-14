@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serenity Resort & Spa</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --brown-dark: #6B4423;
+            --brown-mid: #8B5A3C;
+            --brown-light: #A67C52;
+            --brown-lighter: #C4A582;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+
+        .gradient-brown {
+            background: linear-gradient(135deg, var(--brown-dark) 0%, var(--brown-mid) 50%, var(--brown-light) 100%);
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--brown-dark), var(--brown-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-link {
+            color: var(--brown-dark) !important;
+            font-weight: 500;
+            margin: 0 15px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 50%;
+            background: var(--brown-mid);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover:after {
+            width: 80%;
+        }
+
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(107, 68, 35, 0.8) 0%, rgba(139, 90, 60, 0.7) 100%), 
+                        url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1600') center/cover;
+            display: flex;
+            align-items: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(166, 124, 82, 0.3) 0%, transparent 50%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 0.8; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        @keyframes rotateIn {
+            from {
+                opacity: 0;
+                transform: rotate(-180deg);
+            }
+            to {
+                opacity: 1;
+                transform: rotate(0deg);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.3);
+        }
+
+        .btn-custom {
+            background: white;
+            color: var(--brown-dark);
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+            background: var(--brown-lighter);
+            color: white;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 50px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--brown-dark), var(--brown-light));
+            border-radius: 2px;
+        }
+
+        .room-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+            height: 100%;
+        }
+
+        .room-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(107, 68, 35, 0.2);
+        }
+
+        .room-card img {
+            height: 250px;
+            object-fit: cover;
+            transition: all 0.3s ease;
+        }
+
+        .room-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .room-card .card-body {
+            padding: 25px;
+        }
+
+        .room-price {
+            background: linear-gradient(135deg, var(--brown-dark), var(--brown-mid));
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            font-weight: 600;
+        }
+
+        .amenities-section {
+            background: linear-gradient(135deg, var(--brown-dark) 0%, var(--brown-mid) 100%);
+            color: white;
+            padding: 80px 0;
+        }
+
+        .amenity-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--brown-lighter);
+            transition: all 0.3s ease;
+        }
+
+        .amenity-box:hover .amenity-icon {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .amenity-box {
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+            margin: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 35px rgba(107, 68, 35, 0.15);
+        }
+
+        .stars {
+            color: #FFD700;
+            margin-bottom: 15px;
+        }
+
+        footer {
+            background: linear-gradient(135deg, var(--brown-dark) 0%, #3d2817 100%);
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        footer a {
+            color: var(--brown-lighter);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        footer a:hover {
+            color: white;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 8px;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background: white;
+            color: var(--brown-dark) !important;
+            transform: translateY(-3px);
+        }
+
+        /* Animation Classes */
+        .animate-on-scroll {
+            opacity: 0;
+            transition: all 0.8s ease-out;
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .fade-in-left {
+            animation: fadeInLeft 0.8s ease-out;
+        }
+
+        .fade-in-right {
+            animation: fadeInRight 0.8s ease-out;
+        }
+
+        .zoom-in {
+            animation: zoomIn 0.8s ease-out;
+        }
+
+        .bounce-in {
+            animation: bounce 1s ease-out;
+        }
+
+        .rotate-in {
+            animation: rotateIn 0.8s ease-out;
+        }
+
+        .slide-in-up {
+            animation: slideInUp 0.8s ease-out;
+        }
+
+        /* Enhanced hover effects */
+        .floating {
+            animation: bounce 2s infinite;
+        }
+
+        .nav-link {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .nav-link:hover:before {
+            left: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero p {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* Rooms Carousel Styles */
+        .rooms-carousel-section {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .rooms-carousel-container {
+            overflow: hidden;
+            width: 100%;
+            position: relative;
+        }
+
+        .rooms-carousel-track {
+            display: flex;
+            width: calc(300px * 18); /* Width for 9 rooms * 2 for seamless loop */
+            animation: scroll-left 30s linear infinite;
+            gap: 20px;
+        }
+
+        @keyframes scroll-left {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(calc(-300px * 9 - 180px)); /* Move by width of 9 rooms + gaps */
+            }
+        }
+
+        .rooms-carousel-track:hover {
+            animation-play-state: paused;
+        }
+
+        .room-carousel-card {
+            flex: 0 0 300px;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .room-carousel-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(107, 68, 35, 0.2);
+        }
+
+        .room-carousel-image {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .room-carousel-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .room-carousel-card:hover .room-carousel-image img {
+            transform: scale(1.1);
+        }
+
+        .room-overlay {
+            position: absolute;
+            top: 0;
+            right: 0;
+            left: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.3) 100%);
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-end;
+            padding: 15px;
+        }
+
+        .room-price {
+            background: linear-gradient(135deg, var(--brown-dark), var(--brown-mid));
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .room-carousel-content {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .room-carousel-content h5 {
+            color: var(--brown-dark);
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .room-carousel-content p {
+            color: #666;
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .room-carousel-card {
+                flex: 0 0 250px;
+            }
+            
+            .rooms-carousel-track {
+                width: calc(250px * 18);
+            }
+            
+            @keyframes scroll-left {
+                0% {
+                    transform: translateX(0);
+                }
+                100% {
+                    transform: translateX(calc(-250px * 9 - 180px));
+                }
+            }
+        }
+
+        @media (max-width: 576px) {
+            .room-carousel-card {
+                flex: 0 0 200px;
+            }
+            
+            .rooms-carousel-track {
+                width: calc(200px * 18);
+            }
+            
+            @keyframes scroll-left {
+                0% {
+                    transform: translateX(0);
+                }
+                100% {
+                    transform: translateX(calc(-200px * 9 - 180px));
+                }
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="fas fa-spa"></i> Serenity Resort</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#rooms">Rooms</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#amenities">Amenities</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#testimonials">Reviews</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <div class="row">
+                <div class="col-lg-8">
+                    <h1 class="fade-in-up">Escape To Paradise</h1>
+                    <p class="fade-in-up" style="animation-delay: 0.3s;">Experience luxury and tranquility at its finest</p>
+                    <button class="btn btn-custom bounce-in" style="animation-delay: 0.6s;" data-bs-toggle="modal" data-bs-target="#bookingModal">Book Your Stay</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rooms Carousel Section -->
+    <section class="rooms-carousel-section py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title animate-on-scroll zoom-in">Available Rooms</h2>
+                <p class="lead text-muted">Discover our luxurious accommodations</p>
+            </div>
+            <div class="rooms-carousel-container">
+                <div class="rooms-carousel-track">
+                    <!-- Room 1 -->
+                    <div class="room-carousel-card">
+                        <div class="room-carousel-image">
+                            <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=400" alt="Deluxe Room">
+                            <div class="room-overlay">
+                                <div class="room-price">₱199/night</div>
+                            </div>
+                        </div>
+                        <div class="room-carousel-content">
+                            <h5>Deluxe Room</h5>
+                            <p>King-size bed, garden view</p>
+                        </div>
+                    </div>
+
+                    <!-- Room 2 -->
+                    <div class="room-carousel-card">
+                        <div class="room-carousel-image">
+                            <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=400" alt="Ocean Suite">
+                            <div class="room-overlay">
+                                <div class="room-price">₱299/night</div>
+                            </div>
+                        </div>
+                        <div class="room-carousel-content">
+                            <h5>Ocean Suite</h5>
+                            <p>Panoramic ocean views</p>
+                        </div>
+                    </div>
+
+                    <!-- Room 3 -->
+                    <div class="room-carousel-card">
+                        <div class="room-carousel-image">
+                            <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=400" alt="Presidential Suite">
+                            <div class="room-overlay">
+                                <div class="room-price">₱499/night</div>
+                            </div>
+                        </div>
+                        <div class="room-carousel-content">
+                            <h5>Presidential Suite</h5>
+                            <p>Ultimate luxury experience</p>
+                        </div>
+                    </div>
+
+                    <!-- Room 4 -->
+                    <div class="room-carousel-card">
+                        <div class="room-carousel-image">
+                            <img src="https://images.unsplash.com/photo-1578645510447-e20b4311e3ce?w=400" alt="Garden Villa">
+                            <div class="room-overlay">
+                                <div class="room-price">₱399/night</div>
+                            </div>
+                        </div>
+                        <div class="room-carousel-content">
+                            <h5>Garden Villa</h5>
+                            <p>Private terrace & pool</p>
+                        </div>
+                    </div>
+
+                    <!-- Room 5 -->
+                    <div class="room-carousel-card">
+                        <div class="room-carousel-image">
+                            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=400" alt="Spa Suite">
+                            <div class="room-overlay">
+                                <div class="room-price">₱359/night</div>
+                            </div>
+                        </div>
+                        <div class="room-carousel-content">
+                            <h5>Spa Suite</h5>
+                            <p>In-room spa facilities</p>
+                        </div>
+                    </div>
+
+                    <!-- Room 6 -->
+                    <div class="room-carousel-card">
+                        <div class="room-carousel-image">
+                            <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=400" alt="Family Room">
+                            <div class="room-overlay">
+                                <div class="room-price">₱249/night</div>
+                            </div>
+                        </div>
+                        <div class="room-carousel-content">
+                            <h5>Family Room</h5>
+                            <p>Perfect for families</p>
+                        </div>
+                    </div>
+
+                    <!-- Duplicate rooms for seamless loop -->
+                    <div class="room-carousel-card">
+                        <div class="room-carousel-image">
+                            <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=400" alt="Deluxe Room">
+                            <div class="room-overlay">
+                                <div class="room-price">₱199/night</div>
+                            </div>
+                        </div>
+                        <div class="room-carousel-content">
+                            <h5>Deluxe Room</h5>
+                            <p>King-size bed, garden view</p>
+                        </div>
+                    </div>
+
+                    <div class="room-carousel-card">
+                        <div class="room-carousel-image">
+                            <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=400" alt="Ocean Suite">
+                            <div class="room-overlay">
+                                <div class="room-price">₱299/night</div>
+                            </div>
+                        </div>
+                        <div class="room-carousel-content">
+                            <h5>Ocean Suite</h5>
+                            <p>Panoramic ocean views</p>
+                        </div>
+                    </div>
+
+                    <div class="room-carousel-card">
+                        <div class="room-carousel-image">
+                            <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=400" alt="Presidential Suite">
+                            <div class="room-overlay">
+                                <div class="room-price">₱499/night</div>
+                            </div>
+                        </div>
+                        <div class="room-carousel-content">
+                            <h5>Presidential Suite</h5>
+                            <p>Ultimate luxury experience</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rooms Section -->
+    <section class="py-5" id="rooms">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title animate-on-scroll zoom-in">Our Luxury Rooms</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4 col-lg-3">
+                    <div class="card room-card animate-on-scroll slide-in-up" style="animation-delay: 0.1s;">
+                        <div style="overflow: hidden;">
+                            <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=600" class="card-img-top" alt="Deluxe Room">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Deluxe Room</h5>
+                            <p class="card-text">Elegant room with king-size bed and stunning garden views</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="room-price">₱199/night</span>
+                                <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#deluxeRoomModal">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3">
+                    <div class="card room-card">
+                        <div style="overflow: hidden;">
+                            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600" class="card-img-top" alt="Ocean Suite">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Ocean Suite</h5>
+                            <p class="card-text">Spacious suite with private balcony and breathtaking ocean views</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="room-price">₱349/night</span>
+                                <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#oceanSuiteModal">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3">
+                    <div class="card room-card">
+                        <div style="overflow: hidden;">
+                            <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=600" class="card-img-top" alt="Presidential Villa">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Presidential Villa</h5>
+                            <p class="card-text">Ultimate luxury with private pool and 24/7 butler service</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="room-price">₱799/night</span>
+                                <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#presidentialVillaModal">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3">
+                    <div class="card room-card">
+                        <div style="overflow: hidden;">
+                            <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600" class="card-img-top" alt="Garden View Room">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Garden View Room</h5>
+                            <p class="card-text">Serene room overlooking lush tropical gardens with terrace access</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="room-price">₱179/night</span>
+                                <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#gardenViewModal">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3">
+                    <div class="card room-card">
+                        <div style="overflow: hidden;">
+                            <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=600" class="card-img-top" alt="Honeymoon Suite">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Honeymoon Suite</h5>
+                            <p class="card-text">Romantic suite with four-poster bed, jacuzzi, and champagne service</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="room-price">₱449/night</span>
+                                <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#honeymoonSuiteModal">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3">
+                    <div class="card room-card">
+                        <div style="overflow: hidden;">
+                            <img src="https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?w=600" class="card-img-top" alt="Beachfront Bungalow">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Beachfront Bungalow</h5>
+                            <p class="card-text">Private bungalow with direct beach access and outdoor shower</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="room-price">₱529/night</span>
+                                <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#beachfrontBungalowModal">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3">
+                    <div class="card room-card">
+                        <div style="overflow: hidden;">
+                            <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=600" class="card-img-top" alt="Executive Suite">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Executive Suite</h5>
+                            <p class="card-text">Sophisticated suite with office space and premium business amenities</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="room-price">₱399/night</span>
+                                <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#executiveSuiteModal">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3">
+                    <div class="card room-card">
+                        <div style="overflow: hidden;">
+                            <img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=600" class="card-img-top" alt="Penthouse Suite">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Penthouse Suite</h5>
+                            <p class="card-text">Top-floor luxury with panoramic views and exclusive rooftop terrace</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="room-price">₱899/night</span>
+                                <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#penthouseSuiteModal">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3">
+                    <div class="card room-card">
+                        <div style="overflow: hidden;">
+                            <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=600" class="card-img-top" alt="Family Villa">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Family Villa</h5>
+                            <p class="card-text">Spacious 3-bedroom villa with kids' play area and private kitchen</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="room-price">₱649/night</span>
+                                <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#familyVillaModal">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3">
+                    <div class="card room-card">
+                        <div style="overflow: hidden;">
+                            <img src="https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=600" class="card-img-top" alt="Royal Suite">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Royal Suite</h5>
+                            <p class="card-text">Opulent two-story suite with grand staircase and private spa room</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="room-price">₱999/night</span>
+                                <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#royalSuiteModal">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3">
+                    <div class="card room-card">
+                        <div style="overflow: hidden;">
+                            <img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?w=600" class="card-img-top" alt="Sunset Pavilion">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Sunset Pavilion</h5>
+                            <p class="card-text">Open-air pavilion with infinity pool and unobstructed sunset views</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="room-price">₱749/night</span>
+                                <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#sunsetPavilionModal">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3">
+                    <div class="card room-card">
+                        <div style="overflow: hidden;">
+                            <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=600" class="card-img-top" alt="Spa Retreat Suite">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Spa Retreat Suite</h5>
+                            <p class="card-text">Wellness-focused suite with in-room massage table and sauna</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="room-price">₱579/night</span>
+                                <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#spaRetreatModal">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Amenities Section -->
+    <section class="amenities-section" id="amenities">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title text-white animate-on-scroll fade-in-up">World-Class Amenities</h2>
+            </div>
+            <div class="row">
+                <div class="col-md-3 col-sm-6">
+                    <div class="amenity-box animate-on-scroll fade-in-left" style="animation-delay: 0.2s;">
+                        <i class="fas fa-swimming-pool amenity-icon floating" style="animation-delay: 1s;"></i>
+                        <h5>Infinity Pool</h5>
+                        <p>Relax in our stunning infinity pool overlooking the ocean</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="amenity-box">
+                        <i class="fas fa-spa amenity-icon"></i>
+                        <h5>Luxury Spa</h5>
+                        <p>Rejuvenate with our world-class spa treatments</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="amenity-box">
+                        <i class="fas fa-utensils amenity-icon"></i>
+                        <h5>Fine Dining</h5>
+                        <p>Savor gourmet cuisine at our signature restaurants</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="amenity-box">
+                        <i class="fas fa-dumbbell amenity-icon"></i>
+                        <h5>Fitness Center</h5>
+                        <p>Stay fit with state-of-the-art gym equipment</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-5 bg-light" id="testimonials">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title animate-on-scroll rotate-in">What Our Guests Say</h2>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="testimonial-card animate-on-scroll fade-in-up" style="animation-delay: 0.1s;">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="mb-3">"An absolutely magical experience! The staff went above and beyond to make our anniversary special. Can't wait to return!"</p>
+                        <strong>- Lexi Lowri</strong>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="mb-3">"The most luxurious resort I've ever stayed at. Every detail was perfect, from the room to the dining experience."</p>
+                        <strong>- Marlon Kabaltera</strong>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="mb-3">"Paradise found! The ocean views, the spa, the service - everything exceeded our expectations. Highly recommended!"</p>
+                        <strong>- Jovan Pamesa</strong>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="mb-3">"Exceptional service and breathtaking accommodations. This resort truly offers the ultimate escape from everyday life!"</p>
+                        <strong>- Lester Locyas</strong>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="mb-3">"The Penthouse Suite was incredible! World-class amenities and the most attentive staff. Worth every penny!"</p>
+                        <strong>- Jessica Martinez</strong>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="mb-3">"We brought our family here and everyone had the time of their lives. The activities, food, and hospitality were outstanding!"</p>
+                        <strong>- Johny Sens</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Modal -->
+    <div class="modal fade" id="bookingModal" tabindex="-1" aria-labelledby="bookingModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content" style="border: none; border-radius: 20px; overflow: hidden;">
+                <div class="modal-header gradient-brown text-white border-0">
+                    <h5 class="modal-title fw-bold" id="bookingModalLabel"><i class="fas fa-calendar-check me-2"></i>Book Your Stay</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Full Name</label>
+                            <input type="text" class="form-control" placeholder="Enter your full name">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Email Address</label>
+                            <input type="email" class="form-control" placeholder="your@email.com">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Phone Number</label>
+                            <input type="tel" class="form-control" placeholder="+1 (555) 123-4567">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Room Type</label>
+                            <select class="form-select">
+                                <option selected>Select room type</option>
+                                <option value="deluxe">Deluxe Room - $199/night</option>
+                                <option value="ocean">Ocean Suite - $349/night</option>
+                                <option value="presidential">Presidential Villa - $799/night</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Check-in Date</label>
+                            <input type="date" class="form-control">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Check-out Date</label>
+                            <input type="date" class="form-control">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Number of Guests</label>
+                            <select class="form-select">
+                                <option selected>Select guests</option>
+                                <option value="1">1 Guest</option>
+                                <option value="2">2 Guests</option>
+                                <option value="3">3 Guests</option>
+                                <option value="4">4 Guests</option>
+                                <option value="5">5+ Guests</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Special Requests</label>
+                            <select class="form-select">
+                                <option selected>None</option>
+                                <option value="early">Early Check-in</option>
+                                <option value="late">Late Check-out</option>
+                                <option value="honeymoon">Honeymoon Package</option>
+                                <option value="anniversary">Anniversary Package</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Additional Notes</label>
+                            <textarea class="form-control" rows="3" placeholder="Any special requirements or preferences..."></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 p-4">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" style="border-radius: 25px; padding: 10px 30px;">Cancel</button>
+                    <button type="button" class="btn gradient-brown text-white" style="border-radius: 25px; padding: 10px 30px; border: none;">Confirm Booking</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Deluxe Room Details Modal -->
+    <div class="modal fade" id="deluxeRoomModal" tabindex="-1" aria-labelledby="deluxeRoomModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content" style="border: none; border-radius: 20px; overflow: hidden;">
+                <div class="modal-header gradient-brown text-white border-0">
+                    <h5 class="modal-title fw-bold" id="deluxeRoomModalLabel"><i class="fas fa-door-open me-2"></i>Deluxe Room</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=600" class="img-fluid rounded mb-3" alt="Deluxe Room">
+                    <h5 class="fw-bold mb-3">₱199 per night</h5>
+                    <p class="mb-3">Elegant room with king-size bed and stunning garden views</p>
+                    <h6 class="fw-bold mb-2">Room Features:</h6>
+                    <ul>
+                        <li>King-size bed with premium bedding</li>
+                        <li>Garden view balcony</li>
+                        <li>Marble bathroom with rainfall shower</li>
+                        <li>Smart TV and entertainment system</li>
+                        <li>Air conditioning and heating</li>
+                        <li>Free high-speed WiFi</li>
+                        <li>Minibar and coffee maker</li>
+                    </ul>
+                </div>
+                <div class="modal-footer border-0 p-4">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" style="border-radius: 25px; padding: 10px 30px;">Close</button>
+                    <button type="button" class="btn gradient-brown text-white" data-bs-toggle="modal" data-bs-target="#bookingModal" style="border-radius: 25px; padding: 10px 30px; border: none;">Book Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ocean Suite Details Modal -->
+    <div class="modal fade" id="oceanSuiteModal" tabindex="-1" aria-labelledby="oceanSuiteModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content" style="border: none; border-radius: 20px; overflow: hidden;">
+                <div class="modal-header gradient-brown text-white border-0">
+                    <h5 class="modal-title fw-bold" id="oceanSuiteModalLabel"><i class="fas fa-door-open me-2"></i>Ocean Suite</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600" class="img-fluid rounded mb-3" alt="Ocean Suite">
+                    <h5 class="fw-bold mb-3">₱349 per night</h5>
+                    <p class="mb-3">Spacious suite with private balcony and breathtaking ocean views</p>
+                    <h6 class="fw-bold mb-2">Room Features:</h6>
+                    <ul>
+                        <li>King-size bed with premium bedding</li>
+                        <li>Private balcony with ocean view</li>
+                        <li>Luxurious bathroom with soaking tub and shower</li>
+                        <li>Smart TV and entertainment system</li>
+                        <li>Air conditioning and heating</li>
+                        <li>Free high-speed WiFi</li>
+                        <li>Minibar and coffee maker</li>
+                    </ul>
+                </div>
+                <div class="modal-footer border-0 p-4">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" style="border-radius: 25px; padding: 10px 30px;">Close</button>
+                    <button type="button" class="btn gradient-brown text-white" data-bs-toggle="modal" data-bs-target="#bookingModal" style="border-radius: 25px; padding: 10px 30px; border: none;">Book Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Presidential Villa Details Modal -->
+    <div class="modal fade" id="presidentialVillaModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content" style="border: none; border-radius: 20px; overflow: hidden;">
+                <div class="modal-header gradient-brown text-white border-0">
+                    <h5 class="modal-title fw-bold"><i class="fas fa-crown me-2"></i>Presidential Villa</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=600" class="img-fluid rounded mb-3" alt="Presidential Villa">
+                    <h5 class="fw-bold mb-3">₱799 per night</h5>
+                    <p class="mb-3">Ultimate luxury with private pool and 24/7 butler service</p>
+                    <h6 class="fw-bold mb-2">Villa Features:</h6>
+                    <ul>
+                        <li>Multiple bedrooms with king-size beds</li>
+                        <li>Private infinity pool</li>
+                        <li>24/7 personal butler service</li>
+                        <li>Full spa facilities</li>
+                        <li>Private dining area</li>
+                        <li>Panoramic ocean views</li>
+                        <li>Smart home automation</li>
+                        <li>Concierge service</li>
+                    </ul>
+                </div>
+                <div class="modal-footer border-0 p-4">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" style="border-radius: 25px; padding: 10px 30px;">Close</button>
+                    <button type="button" class="btn gradient-brown text-white" data-bs-toggle="modal" data-bs-target="#bookingModal" style="border-radius: 25px; padding: 10px 30px; border: none;">Book Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Garden View Room Modal -->
+    <div class="modal fade" id="gardenViewModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content" style="border: none; border-radius: 20px; overflow: hidden;">
+                <div class="modal-header gradient-brown text-white border-0">
+                    <h5 class="modal-title fw-bold"><i class="fas fa-leaf me-2"></i>Garden View Room</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600" class="img-fluid rounded mb-3" alt="Garden View Room">
+                    <h5 class="fw-bold mb-3">₱179 per night</h5>
+                    <p class="mb-3">Serene room overlooking lush tropical gardens with terrace access</p>
+                    <h6 class="fw-bold mb-2">Room Features:</h6>
+                    <ul>
+                        <li>Queen-size bed with premium bedding</li>
+                        <li>Garden view terrace</li>
+                        <li>Modern bathroom with shower</li>
+                        <li>LED Smart TV</li>
+                        <li>Air conditioning</li>
+                        <li>Free WiFi</li>
+                        <li>Mini refrigerator</li>
+                        <li>Work desk</li>
+                    </ul>
+                </div>
+                <div class="modal-footer border-0 p-4">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" style="border-radius: 25px; padding: 10px 30px;">Close</button>
+                    <button type="button" class="btn gradient-brown text-white" data-bs-toggle="modal" data-bs-target="#bookingModal" style="border-radius: 25px; padding: 10px 30px; border: none;">Book Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Honeymoon Suite Modal -->
+    <div class="modal fade" id="honeymoonSuiteModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content" style="border: none; border-radius: 20px; overflow: hidden;">
+                <div class="modal-header gradient-brown text-white border-0">
+                    <h5 class="modal-title fw-bold"><i class="fas fa-heart me-2"></i>Honeymoon Suite</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=600" class="img-fluid rounded mb-3" alt="Honeymoon Suite">
+                    <h5 class="fw-bold mb-3">₱449 per night</h5>
+                    <p class="mb-3">Romantic suite with four-poster bed, jacuzzi, and champagne service</p>
+                    <h6 class="fw-bold mb-2">Suite Features:</h6>
+                    <ul>
+                        <li>Four-poster king-size bed</li>
+                        <li>In-room jacuzzi tub</li>
+                        <li>Complimentary champagne service</li>
+                        <li>Rose petals and romantic decor</li>
+                        <li>Candle-lit ambiance</li>
+                        <li>Premium bath products</li>
+                        <li>Private balcony</li>
+                        <li>Romantic dinner service available</li>
+                    </ul>
+                </div>
+                <div class="modal-footer border-0 p-4">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" style="border-radius: 25px; padding: 10px 30px;">Close</button>
+                    <button type="button" class="btn gradient-brown text-white" data-bs-toggle="modal" data-bs-target="#bookingModal" style="border-radius: 25px; padding: 10px 30px; border: none;">Book Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Beachfront Bungalow Modal -->
+    <div class="modal fade" id="beachfrontBungalowModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content" style="border: none; border-radius: 20px; overflow: hidden;">
+                <div class="modal-header gradient-brown text-white border-0">
+                    <h5 class="modal-title fw-bold"><i class="fas fa-umbrella-beach me-2"></i>Beachfront Bungalow</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <img src="https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?w=600" class="img-fluid rounded mb-3" alt="Beachfront Bungalow">
+                    <h5 class="fw-bold mb-3">₱529 per night</h5>
+                    <p class="mb-3">Private bungalow with direct beach access and outdoor shower</p>
+                    <h6 class="fw-bold mb-2">Bungalow Features:</h6>
+                    <ul>
+                        <li>King-size bed</li>
+                        <li>Direct private beach access</li>
+                        <li>Outdoor rainfall shower</li>
+                        <li>Indoor/outdoor living space</li>
+                        <li>Private deck with lounge chairs</li>
+                        <li>Tropical garden</li>
+                        <li>Smart TV and sound system</li>
+                        <li>Beach bar and grill nearby</li>
+                    </ul>
+                </div>
+                <div class="modal-footer border-0 p-4">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" style="border-radius: 25px; padding: 10px 30px;">Close</button>
+                    <button type="button" class="btn gradient-brown text-white" data-bs-toggle="modal" data-bs-target="#bookingModal" style="border-radius: 25px; padding: 10px 30px; border: none;">Book Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Executive Suite Modal -->
+    <div class="modal fade" id="executiveSuiteModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content" style="border: none; border-radius: 20px; overflow: hidden;">
+                <div class="modal-header gradient-brown text-white border-0">
+                    <h5 class="modal-title fw-bold"><i class="fas fa-briefcase me-2"></i>Executive Suite</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=600" class="img-fluid rounded mb-3" alt="Executive Suite">
+                    <h5 class="fw-bold mb-3">₱399 per night</h5>
+                    <p class="mb-3">Sophisticated suite with office space and premium business amenities</p>
+                    <h6 class="fw-bold mb-2">Suite Features:</h6>
+                    <ul>
+                        <li>King-size bed</li>
+                        <li>Dedicated office workspace</li>
+                        <li>High-speed internet and WiFi</li>
+                        <li>Conference phone system</li>
+                        <li>Luxury bathroom with rain shower</li>
+                        <li>Separate living room</li>
+                        <li>Premium minibar</li>
+                        <li>24-hour business center access</li>
+                    </ul>
+                </div>
+                <div class="modal-footer border-0 p-4">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" style="border-radius: 25px; padding: 10px 30px;">Close</button>
+                    <button type="button" class="btn gradient-brown text-white" data-bs-toggle="modal" data-bs-target="#bookingModal" style="border-radius: 25px; padding: 10px 30px; border: none;">Book Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Penthouse Suite Modal -->
+    <div class="modal fade" id="penthouseSuiteModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content" style="border: none; border-radius: 20px; overflow: hidden;">
+                <div class="modal-header gradient-brown text-white border-0">
+                    <h5 class="modal-title fw-bold"><i class="fas fa-building me-2"></i>Penthouse Suite</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=600" class="img-fluid rounded mb-3" alt="Penthouse Suite">
+                    <h5 class="fw-bold mb-3">₱899 per night</h5>
+                    <p class="mb-3">Top-floor luxury with panoramic views and exclusive rooftop terrace</p>
+                    <h6 class="fw-bold mb-2">Suite Features:</h6>
+                    <ul>
+                        <li>Master bedroom with king-size bed</li>
+                        <li>Exclusive rooftop terrace</li>
+                        <li>Panoramic 360° views</li>
+                        <li>Infinity edge bathtub</li>
+                        <li>Walk-in closet and dressing room</li>
+                        <li>State-of-the-art entertainment system</li>
+                        <li>Private elevator access</li>
+                        <li>Complimentary room service</li>
+                    </ul>
+                </div>
+                <div class="modal-footer border-0 p-4">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" style="border-radius: 25px; padding: 10px 30px;">Close</button>
+                    <button type="button" class="btn gradient-brown text-white" data-bs-toggle="modal" data-bs-target="#bookingModal" style="border-radius: 25px; padding: 10px 30px; border: none;">Book Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Family Villa Modal -->
+    <div class="modal fade" id="familyVillaModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content" style="border: none; border-radius: 20px; overflow: hidden;">
+                <div class="modal-header gradient-brown text-white border-0">
+                    <h5 class="modal-title fw-bold"><i class="fas fa-home me-2"></i>Family Villa</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=600" class="img-fluid rounded mb-3" alt="Family Villa">
+                    <h5 class="fw-bold mb-3">₱649 per night</h5>
+                    <p class="mb-3">Spacious 3-bedroom villa with kids' play area and private kitchen</p>
+                    <h6 class="fw-bold mb-2">Villa Features:</h6>
+                    <ul>
+                        <li>3 spacious bedrooms</li>
+                        <li>Full private kitchen</li>
+                        <li>Living and dining areas</li>
+                        <li>Kids' play room and games</li>
+                        <li>Private pool</li>
+                        <li>BBQ terrace</li>
+                        <li>Laundry facilities</li>
+                        <li>Family room entertainment</li>
+                    </ul>
+                </div>
+                <div class="modal-footer border-0 p-4">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" style="border-radius: 25px; padding: 10px 30px;">Close</button>
+                    <button type="button" class="btn gradient-brown text-white" data-bs-toggle="modal" data-bs-target="#bookingModal" style="border-radius: 25px; padding: 10px 30px; border: none;">Book Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Royal Suite Modal -->
+    <div class="modal fade" id="royalSuiteModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content" style="border: none; border-radius: 20px; overflow: hidden;">
+                <div class="modal-header gradient-brown text-white border-0">
+                    <h5 class="modal-title fw-bold"><i class="fas fa-crown me-2"></i>Royal Suite</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <img src="https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=600" class="img-fluid rounded mb-3" alt="Royal Suite">
+                    <h5 class="fw-bold mb-3">₱999 per night</h5>
+                    <p class="mb-3">Opulent two-story suite with grand staircase and private spa room</p>
+                    <h6 class="fw-bold mb-2">Suite Features:</h6>
+                    <ul>
+                        <li>Two-story design with grand staircase</li>
+                        <li>Master bedroom with canopy bed</li>
+                        <li>Private spa room with sauna</li>
+                        <li>Luxury soaking tub</li>
+                        <li>Walk-in closet</li>
+                        <li>Entertainment lounge</li>
+                        <li>Private balcony with views</li>
+                        <li>Personal concierge service</li>
+                    </ul>
+                </div>
+                <div class="modal-footer border-0 p-4">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" style="border-radius: 25px; padding: 10px 30px;">Close</button>
+                    <button type="button" class="btn gradient-brown text-white" data-bs-toggle="modal" data-bs-target="#bookingModal" style="border-radius: 25px; padding: 10px 30px; border: none;">Book Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sunset Pavilion Modal -->
+    <div class="modal fade" id="sunsetPavilionModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content" style="border: none; border-radius: 20px; overflow: hidden;">
+                <div class="modal-header gradient-brown text-white border-0">
+                    <h5 class="modal-title fw-bold"><i class="fas fa-sun me-2"></i>Sunset Pavilion</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?w=600" class="img-fluid rounded mb-3" alt="Sunset Pavilion">
+                    <h5 class="fw-bold mb-3">₱749 per night</h5>
+                    <p class="mb-3">Open-air pavilion with infinity pool and unobstructed sunset views</p>
+                    <h6 class="fw-bold mb-2">Pavilion Features:</h6>
+                    <ul>
+                        <li>Open-air design</li>
+                        <li>Infinity pool overlooking ocean</li>
+                        <li>Unobstructed sunset views</li>
+                        <li>King-size bed with mosquito netting</li>
+                        <li>Indoor/outdoor bathroom</li>
+                        <li>Lounge and meditation area</li>
+                        <li>Evening fire pit</li>
+                        <li>Stargazing platform</li>
+                    </ul>
+                </div>
+                <div class="modal-footer border-0 p-4">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" style="border-radius: 25px; padding: 10px 30px;">Close</button>
+                    <button type="button" class="btn gradient-brown text-white" data-bs-toggle="modal" data-bs-target="#bookingModal" style="border-radius: 25px; padding: 10px 30px; border: none;">Book Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Spa Retreat Suite Modal -->
+    <div class="modal fade" id="spaRetreatModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content" style="border: none; border-radius: 20px; overflow: hidden;">
+                <div class="modal-header gradient-brown text-white border-0">
+                    <h5 class="modal-title fw-bold"><i class="fas fa-spa me-2"></i>Spa Retreat Suite</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=600" class="img-fluid rounded mb-3" alt="Spa Retreat Suite">
+                    <h5 class="fw-bold mb-3">₱579 per night</h5>
+                    <p class="mb-3">Wellness-focused suite with in-room massage table and sauna</p>
+                    <h6 class="fw-bold mb-2">Suite Features:</h6>
+                    <ul>
+                        <li>King-size bed with premium bedding</li>
+                        <li>In-room massage table</li>
+                        <li>Private sauna</li>
+                        <li>Wellness mini-bar with healthy snacks</li>
+                        <li>Meditation corner</li>
+                        <li>Aromatherapy diffuser</li>
+                        <li>Spa robes and slippers</li>
+                        <li>Direct spa access</li>
+                    </ul>
+                </div>
+                <div class="modal-footer border-0 p-4">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" style="border-radius: 25px; padding: 10px 30px;">Close</button>
+                    <button type="button" class="btn gradient-brown text-white" data-bs-toggle="modal" data-bs-target="#bookingModal" style="border-radius: 25px; padding: 10px 30px; border: none;">Book Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <section class="py-5" id="contact">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Contact Us</h2>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <h5 class="fw-bold mb-3">Get in Touch</h5>
+                    <p><i class="fas fa-map-marker-alt me-2" style="color: var(--brown-mid);"></i>Sta Elena Bula Camarines Sur</p>
+                    <p><i class="fas fa-phone me-2" style="color: var(--brown-mid);"></i>09636646070</p>
+                    <p><i class="fas fa-envelope me-2" style="color: var(--brown-mid);"></i>jonreyes@my.cspc.edu.ph</p>
+                </div>
+                <div class="col-md-6">
+                    <h5 class="fw-bold mb-3">Quick Message</h5>
+                    <form>
+                        <div class="mb-3">
+                            <input type="text" class="form-control" placeholder="Your Name">
+                        </div>
+                        <div class="mb-3">
+                            <input type="email" class="form-control" placeholder="Your Email">
+                        </div>
+                        <div class="mb-3">
+                            <textarea class="form-control" rows="4" placeholder="Your Message"></textarea>
+                        </div>
+                        <button type="submit" class="btn gradient-brown text-white">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold mb-3">Serenity Resort</h5>
+                    <p>Experience luxury and tranquility at its finest. Your perfect getaway awaits.</p>
+                    <div>
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#rooms">Rooms & Suites</a></li>
+                        <li><a href="#amenities">Amenities</a></li>
+                        <li><a href="#testimonials">Reviews</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold mb-3">Newsletter</h5>
+                    <p>Stay updated with our latest offers and news.</p>
+                    <div class="input-group">
+                        <input type="email" class="form-control" placeholder="Your email">
+                        <button class="btn btn-outline-light" type="button">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <hr style="border-color: var(--brown-lighter);">
+            <div class="text-center">
+                <p>&copy; 2025 Serenity Resort & Spa. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Animation Script -->
+    <script>
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                    // Add staggered animations for multiple items
+                    if (entry.target.style.animationDelay) {
+                        entry.target.style.animationPlayState = 'running';
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Observe all elements with animation classes
+        document.addEventListener('DOMContentLoaded', function() {
+            const animatedElements = document.querySelectorAll('.animate-on-scroll');
+            animatedElements.forEach(el => {
+                observer.observe(el);
+                // Initially pause animations with delays
+                if (el.style.animationDelay) {
+                    el.style.animationPlayState = 'paused';
+                }
+            });
+
+            // Add room cards staggered animations
+            const roomCards = document.querySelectorAll('.room-card');
+            roomCards.forEach((card, index) => {
+                card.classList.add('animate-on-scroll', 'slide-in-up');
+                card.style.animationDelay = `${(index * 0.1)}s`;
+                observer.observe(card);
+            });
+
+            // Add testimonial cards staggered animations
+            const testimonialCards = document.querySelectorAll('.testimonial-card');
+            testimonialCards.forEach((card, index) => {
+                card.classList.add('animate-on-scroll', 'fade-in-up');
+                card.style.animationDelay = `${(index * 0.2)}s`;
+                observer.observe(card);
+            });
+
+            // Add amenity boxes staggered animations
+            const amenityBoxes = document.querySelectorAll('.amenity-box');
+            amenityBoxes.forEach((box, index) => {
+                box.classList.add('animate-on-scroll', 'zoom-in');
+                box.style.animationDelay = `${(index * 0.15)}s`;
+                observer.observe(box);
+            });
+        });
+
+        // Add navbar animation on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+                navbar.style.transform = 'translateY(0)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+            }
+        });
+
+        // Add parallax effect to hero section
+        window.addEventListener('scroll', function() {
+            const hero = document.querySelector('.hero');
+            const scrolled = window.pageYOffset;
+            const rate = scrolled * -0.5;
+            hero.style.transform = `translateY(${rate}px)`;
+        });
+
+        // Add hover animations to buttons
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-2px) scale(1.05)';
+            });
+            btn.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
